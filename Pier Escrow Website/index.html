@@ -527,23 +527,25 @@ footer ul a:hover{color:#fff}
         <div class="c-item"><h3>Hours</h3><p>Monday – Friday, 9am – 5pm<br>Weekends by appointment</p></div>
       </div>
     </div>
-    <form class="contact-form reveal d1" onsubmit="event.preventDefault();this.innerHTML='<h3>Thank you.</h3><p style=\'margin-top:14px\'>Your message has been sent. We\'ll be in touch shortly.</p>';">
+    <form class="contact-form reveal d1" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden aria-hidden="true"><label>Leave this empty: <input name="bot-field"></label></p>
       <h3>Drop us a line</h3>
       <p>We typically respond within one business day.</p>
       <div class="form-row">
-        <div class="field"><label for="fname">Name *</label><input id="fname" type="text" required></div>
-        <div class="field"><label for="fphone">Phone</label><input id="fphone" type="tel"></div>
+        <div class="field"><label for="fname">Name *</label><input id="fname" name="name" type="text" required></div>
+        <div class="field"><label for="fphone">Phone</label><input id="fphone" name="phone" type="tel"></div>
       </div>
-      <div class="field"><label for="femail">Email *</label><input id="femail" type="email" required></div>
+      <div class="field"><label for="femail">Email *</label><input id="femail" name="email" type="email" required></div>
       <div class="field">
         <label for="ftype">I am a…</label>
-        <select id="ftype">
+        <select id="ftype" name="i_am_a">
           <option>Buyer</option><option>Seller</option><option>Real Estate Agent</option><option>Lender</option><option>Other</option>
         </select>
       </div>
-      <div class="field"><label for="fmsg">Message</label><textarea id="fmsg" placeholder="Tell us about your transaction…"></textarea></div>
+      <div class="field"><label for="fmsg">Message</label><textarea id="fmsg" name="message" placeholder="Tell us about your transaction…"></textarea></div>
       <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center">Send Message</button>
-      <p class="form-note">This site is protected by reCAPTCHA; the Google Privacy Policy and Terms of Service apply.</p>
+      <p class="form-note">Your information is confidential and never shared.</p>
     </form>
   </div>
 </section>
@@ -613,6 +615,18 @@ if (window.netlifyIdentity) {
     }
   });
 }
+</script>
+<script>
+const cf=document.getElementById('contactForm');
+if(cf){cf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const body=new URLSearchParams(new FormData(cf)).toString();
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    if(!r.ok)throw 0;
+    cf.innerHTML='<h3>Thank you.</h3><p style="margin-top:14px">Your message has been sent. We\'ll be in touch shortly.</p>';
+  }catch(err){alert('Something went wrong sending your message — please call us at (310) 802-2887.');}
+});}
 </script>
 </body>
 </html>
