@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Pier Escrow — Manhattan Beach Escrow Insights</title>
+<meta name="description" content="Escrow tips, market insights, and closing guidance from Pier Escrow in Manhattan Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+:root{
+  --white:#ffffff;--cream:#fbfaf8;--stone:#f4f2ef;--ink:#23272b;--slate:#4b545c;--gray:#6b7278;
+  --brand:#8e2130;--brand-dark:#6c1826;--brand-deep:#4f1019;--rose:#b0525f;--rose-light:#e8d3d5;--line:#e7e4e0;
+  --shadow-sm:0 2px 12px rgba(35,39,43,.06);--shadow-md:0 14px 40px rgba(35,39,43,.11);
+  --display:'Marcellus',Georgia,serif;--body:'Archivo',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:var(--rose);display:inline-flex;align-items:center;gap:14px;margin-bottom:20px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 36px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:all .35s;cursor:pointer;border:none}
+.btn-solid{background:var(--brand);color:#fff}
+.btn-solid:hover{background:var(--brand-dark)}
+nav{position:sticky;top:0;z-index:200;background:rgba(251,250,248,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:88px}
+.logo-img{height:40px;width:auto;display:block}
+.nav-links{display:flex;gap:40px;align-items:center;list-style:none}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);transition:color .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{border:1px solid var(--brand);padding:12px 26px;color:var(--brand)!important}
+.nav-cta:hover{background:var(--brand);color:#fff!important}
+.blog-hero{background:var(--brand-deep);color:#fff;padding:90px 0 80px;text-align:center}
+.blog-hero h1{font-size:clamp(36px,4.5vw,56px);color:#fff}
+.blog-hero p{color:rgba(255,255,255,.72);max-width:520px;margin:18px auto 0}
+.blog-hero .eyebrow{color:var(--rose-light);justify-content:center}
+.blog-hero .eyebrow::before{background:var(--rose-light)}
+main{padding:90px 0 120px;min-height:50vh}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.post-card{background:var(--white);border-radius:2px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column;cursor:pointer}
+.post-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.post-card .thumb{height:210px;background:var(--stone) center/cover no-repeat}
+.post-card .body{padding:30px 30px 28px;display:flex;flex-direction:column;flex:1}
+.post-date{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:12px}
+.post-card h3{font-size:22px;margin-bottom:12px}
+.post-card p{font-size:14.5px;color:var(--gray);flex:1}
+.read-more{margin-top:20px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--brand)}
+article{max-width:760px;margin:0 auto}
+article .post-date{margin-bottom:16px}
+article h1{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+.post-author{font-size:13px;color:var(--gray);letter-spacing:.08em;margin-bottom:36px}
+.post-hero-img{width:100%;max-height:440px;object-fit:cover;border-radius:2px;margin-bottom:44px;box-shadow:var(--shadow-md)}
+.post-body{font-size:16.5px;color:var(--slate)}
+.post-body p{margin-bottom:22px}
+.post-body h2,.post-body h3{margin:38px 0 16px;color:var(--ink)}
+.post-body ul,.post-body ol{margin:0 0 22px 24px}
+.post-body li{margin-bottom:8px}
+.post-body blockquote{border-left:3px solid var(--rose);padding:6px 0 6px 24px;font-family:var(--display);font-size:20px;color:var(--brand);margin:30px 0}
+.post-body img{border-radius:2px;margin:26px 0}
+.post-body a{color:var(--brand);text-decoration:underline}
+.back-link{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gray);margin-bottom:44px;transition:color .3s}
+.back-link:hover{color:var(--brand)}
+.empty{text-align:center;color:var(--gray);padding:60px 0}
+footer{background:#1b1517;color:rgba(255,255,255,.55);padding:56px 0;text-align:center;font-size:13px}
+footer a{color:var(--rose-light)}
+@media(max-width:1024px){.post-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+  .container{padding:0 24px}
+  .post-grid{grid-template-columns:1fr}
+  .nav-links{gap:20px}
+  .nav-links li:not(.keep){display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html" aria-label="Pier Escrow home">
+      <img class="logo-img" src="images/pier-escrow-logo-horizontal.png" alt="Pier Escrow Inc.">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li class="keep"><a href="blog.html">Blog</a></li>
+      <li class="keep"><a href="index.html#contact" class="nav-cta">Open Escrow</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="blog-hero">
+  <div class="container">
+    <span class="eyebrow">Insights &amp; Updates</span>
+    <h1>The Pier Escrow Blog</h1>
+    <p>Escrow tips, South Bay market notes, and closing guidance — from our team to yours.</p>
+  </div>
+</div>
+
+<main class="container" id="app">
+  <div class="empty">Loading posts…</div>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="yr"></span> Pier Escrow Inc. · 3612 Highland Avenue, Manhattan Beach, CA 90266 · <a href="tel:3108022887">(310) 802-2887</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const app=document.getElementById('app');
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmtDate=d=>new Date(d).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+let POSTS=[];
+
+fetch('data/posts.json').then(r=>r.json()).then(data=>{
+  POSTS=(data.posts||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  route();
+}).catch(()=>{app.innerHTML='<div class="empty">Posts could not be loaded. If you are viewing this file directly on your computer, the blog only works once the site is hosted (or via a local server).</div>'});
+
+function route(){
+  const slug=location.hash.replace(/^#\/?/, '');
+  const post=POSTS.find(p=>slugify(p.title)===slug);
+  post?renderPost(post):renderList();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+function renderList(){
+  if(!POSTS.length){app.innerHTML='<div class="empty">No posts yet — check back soon.</div>';return}
+  app.innerHTML='<div class="post-grid">'+POSTS.map(p=>`
+    <div class="post-card" onclick="location.hash='/${slugify(p.title)}'">
+      ${p.image?`<div class="thumb" style="background-image:url('${p.image}')"></div>`:''}
+      <div class="body">
+        <div class="post-date">${fmtDate(p.date)}</div>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt||''}</p>
+        <span class="read-more">Read Article →</span>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function renderPost(p){
+  app.innerHTML=`
+    <a class="back-link" href="#" onclick="location.hash='';return false">← All Posts</a>
+    <article>
+      <div class="post-date">${fmtDate(p.date)}</div>
+      <h1>${p.title}</h1>
+      <div class="post-author">${p.author?'By '+p.author+' · ':''}Pier Escrow Inc.</div>
+      ${p.image?`<img class="post-hero-img" src="${p.image}" alt="">`:''}
+      <div class="post-body">${marked.parse(p.body||'')}</div>
+    </article>`;
+}
+
+if(window.netlifyIdentity){netlifyIdentity.on("init",u=>{if(!u){netlifyIdentity.on("login",()=>{document.location.href="/admin/"})}})}
+</script>
+</body>
+</html>
